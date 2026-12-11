@@ -1,0 +1,6 @@
+﻿id;regra;aplicaveis;violacoes;exposto;horas_perdidas;pct
+R1;Decisão interna da vistoria resolvida sem terceiro;868;73;73 acionamentos de terceiro não previstos;210.4;8.4
+R2;Chamado resolvido com um único reparo;927;127;135 reparos sem efeito, 388 h de técnico;388.2;13.7
+R3;Reparo interno dentro do tempo estimado na vistoria;868;335;278 h acima do estimado;277.8;38.6
+R4;Vistoria em até 48 h após o aviso ao cliente;927;467;1790 chamado-dias além do prazo;42965.8;50.4
+R5;Cliente avisado até o encerramento do ticket;927;0;nenhum;0.0;0.0

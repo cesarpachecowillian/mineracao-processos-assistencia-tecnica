@@ -1,0 +1,176 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,top=1.8cm,bottom=1.8cm,left=1.9cm,right=1.9cm,headsep=0.4cm]{geometry}
+\usepackage{setspace}\setstretch{1.05}
+\setlength{\parskip}{0.3em}\setlength{\parindent}{0pt}
+\usepackage{booktabs,tabularx,array,multirow}
+\renewcommand{\arraystretch}{1.12}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=1.2em}
+\usepackage{xcolor}
+\definecolor{laranja}{HTML}{F47230}\definecolor{cinza}{HTML}{666666}
+\usepackage{titlesec}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{0.7em}{0.25em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{cinza}Mineração de Processos · PUCPR · Trabalho final}
+\fancyhead[R]{\footnotesize\color{cinza}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+\newcommand{\num}[1]{\textbf{#1}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries A fila, não o técnico: mineração de processos\\[2pt] em uma assistência técnica com 1.000 chamados}\\[6pt]
+{\normalsize César Willian Pacheco}\\
+{\small Especialização em Inteligência Artificial e Ciência de Dados, PUCPR · Prof.\ Cleiton dos Santos Garcia · Dezembro de 2026}
+\end{center}
+\thispagestyle{fancy}
+
+\begin{tcolorbox}[enhanced,colback=white,colframe=black,boxrule=0.4pt,leftrule=2.5pt,arc=0pt,left=5pt,right=5pt,top=3pt,bottom=3pt]
+\small\textbf{Resumo.} Este trabalho aplica mineração de processos ao log de 1.000 chamados de uma assistência técnica (caso da disciplina) para responder a cinco perguntas de negócio da diretoria de operações. A Aula 2 mostrou que o prazo depende do tipo de equipamento; aqui a pergunta é \emph{por quê}. Três números resumem o diagnóstico:
+\begin{center}\vspace{-2pt}
+\begin{tabular}{@{}p{0.31\linewidth}p{0.31\linewidth}p{0.31\linewidth}@{}}
+{\Large\bfseries 3,1 dias} & {\Large\bfseries\textcolor{laranja}{72,5\%}} & {\Large\bfseries 388 h}\\
+lead time mediano de um chamado (p90 de 10,4 dias) & do tempo total dos chamados é espera pela vistoria; o reparo é 3,9\% & de técnico gastas em reparos que não resolveram (127 chamados, 13,7\%)
+\end{tabular}\vspace{-4pt}
+\end{center}
+A demora do tipo E não vem de técnicos lentos nem de reparos mais difíceis: o grupo que atende E recebeu 2,7 vezes a sua capacidade durante o período de entrada, enquanto o grupo do tipo B ficou com metade do tempo livre. Uma simulação validada contra o próprio log indica que mover dois técnicos de B para E reduziria à metade o tempo do tipo E até o fim do reparo.
+\end{tcolorbox}
+
+\section{Contexto e perguntas de negócio (RA1)}
+A organização é uma empresa de reparo de equipamentos (nome anonimizado na base). O processo vai do primeiro contato do cliente ao encerramento do ticket: abertura, agendamento e realização de uma vistoria técnica, reparo (imediato, interno ou por terceiro) e encerramento com aviso ao cliente e envio ao financeiro. Cada chamado traz o tipo de equipamento (B, E ou P), o canal de contato, a decisão da vistoria (reparo interno ou externo), o código do defeito e o tempo estimado de reparo. A diretoria pedia meta de produtividade por técnico; a análise de descoberta feita em aula já havia mostrado que o tempo varia mais pelo tipo do que pela pessoa. O patrocinador deste trabalho é o \textbf{Diretor de Operações}, e as cinco perguntas estão abaixo com quem, na empresa, as faria. A pergunta marcada com $\star$ é a que seria respondida primeiro em um projeto de uma semana.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXlc@{}}
+\toprule
+\# & Pergunta (respondível com número e capaz de mudar uma decisão) & Quem pergunta & Seção\\\midrule
+P1 & Quanto tempo leva um chamado, na mediana e no p90, e quanto desse tempo é trabalho de técnico? & Gerente de Assistência Técnica & 5\\
+P2$\star$ & A diferença de prazo entre os tipos vem da complexidade do reparo ou de fila por falta de capacidade? & Diretor de Operações & 5\\
+P3 & A rota e a estimativa decididas na vistoria se confirmam no reparo? & Coordenador de Vistorias & 4\\
+P4 & Quantos chamados precisam de mais de um reparo, onde isso se concentra e quanto custa em horas? & Gerente de Qualidade & 4, 5\\
+P5 & Quanto o prazo do tipo E cai se técnicos do tipo B forem treinados e realocados, sem contratar? & Diretor de Operações & 5, 6\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Dados e preparação (RA1)}
+\textbf{Origem e período.} Arquivo \texttt{Reparos - EventLog.csv} disponibilizado na disciplina: 9.551 eventos, 1.000 chamados, 13 atividades, 16 executores, com início e fim de cada evento. As datas vão de 31/12/1969 a 20/01/1970 (época Unix), sinal de base deslocada ou simulada; os chamados entram em apenas 6,9 dias e o último é encerrado no 19.º dia.
+\textbf{Decisões de preparo.} (i) \emph{Caso} = chamado (\texttt{CASO}), porque as perguntas são sobre o prazo que o cliente percebe; (ii) \emph{atividade} = \texttt{ATIVIDADE}, sem agregação no nível operacional e agrupada em seis fases de negócio no nível da diretoria; (iii) \emph{tempo} = \texttt{INICIO} e \texttt{FIM}, o que permite separar trabalho de espera; (iv) os 73 chamados que terminam em \emph{local errado} ficam no log e nos mapas, mas saem das métricas de prazo (não chegam a ser reparados); (v) eventos empatados são ordenados por início e fim; (vi) executores foram pseudonimizados por papel (Atendente 1 e 2, Técnico B1 a B4, E1 a E4, P1 a P3, Terceiro 1 e 2, Sistema), e nenhuma análise é feita por pessoa. A ficha de qualidade resume os testes:
+
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}lp{3.1cm}Xll@{}}
+\toprule
+\# & Teste & Achado (com número) & Grave? & Tratamento\\\midrule
+1 e 2 & Casos cortados & 0 casos sem \emph{FirstContact}; 0 sem fim esperado (73 terminam em \emph{local errado}, fim legítimo) & Não & Separar os 73 das métricas\\
+3 & Eventos empatados & Todos os casos têm algum empate; são registros automáticos (ex.: \emph{FirstContact} e \emph{MakeTicket}, 927) & Baixa & Ordem por início e fim\\
+4 & Granularidade & Minuto, com início e fim; segundos sempre 00 & Baixa & Suficiente para horas\\
+5 & Retrabalho & 38 chamados repetem a mesma atividade; 127 (13,7\%) têm mais de um reparo & Média & Usar a 2.ª definição\\
+6 & Cobertura no tempo & Datas de 1969 e 1970; entradas em 6,9 dias; sem calendário de trabalho & \textbf{Alta} & Ler como um pico\\
+7 & Nomes sujos & 13 atividades e 16 executores sem duplicatas & Não & Nenhum\\
+8 & Pessoas (LGPD) & Primeiro nome de 15 executores & Média & Pseudonimização\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Dois achados de qualidade pesam na interpretação: o reparo externo tem duração zero nos 132 registros (o tempo do terceiro não está no log) e \emph{ArrangeSurvey} chega a durar 36,5 h embora a mediana seja 4 min, ou seja, mistura trabalho e espera.
+
+\section{Descoberta (RA2)}
+O processo é \emph{lasanha}: 20 variantes, das quais 3 cobrem 50\% dos chamados e 5 cobrem 80\%. Para a \textbf{diretoria} (Figura~\ref{fig:dir}), as 13 atividades viram seis fases e sobram quatro caminhos: o fluxo com reparo interno (795 chamados, 54 deles com mais de um reparo interno), o reparo interno que termina em terceiro (73), o envio direto ao terceiro (59) e o local errado (73). A única seta com espera relevante é a que entra na vistoria: 927 chamados, mediana de 49 h. Para a \textbf{operação} (Figura~\ref{fig:op}), o mapa mantém os nomes do sistema e mostra o que a diretoria não precisa ver: o laço \emph{InternRepair} $\rightarrow$ \emph{InternRepair} (39 vezes, 7 h de espera), as escaladas de \emph{ImmediateRepair} para \emph{ExternRepair} (38) e a ordem livre entre avisar o cliente e enviar ao financeiro (457 contra 470), que o modelo de referência trata como atividades paralelas.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{figuras/fig_mapa_diretoria.png}
+\caption{Mapa para a diretoria: fases de negócio, chamados por fase e espera mediana entre fases. Em laranja, a seta com mais de 24 h de espera.}\label{fig:dir}
+\end{figure}
+
+\begin{figure}[h]\centering
+\begin{minipage}[c]{0.38\linewidth}\centering
+\includegraphics[width=\linewidth]{figuras/fig_mapa_operacao.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.58\linewidth}\centering
+\includegraphics[width=\linewidth]{figuras/fig_variantes_cobertura.png}\\[4pt]
+\caption{À esquerda, o mapa para a operação, com todas as atividades, frequência e espera mediana nas setas (100\% dos chamados, sem filtro). À direita, a cobertura acumulada das variantes. O mapa completo em tamanho legível está nos anexos.}\label{fig:op}
+\end{minipage}
+\end{figure}
+
+\section{Conformidade (RA3)}
+O modelo de referência foi escrito antes de olhar os desvios: um único reparo por chamado e, no encerramento, aviso ao cliente e envio ao financeiro em qualquer ordem. O alinhamento (PM4Py) classifica \num{873 chamados (87,3\%)} como conformes, com \emph{fitness} 0,988 e precisão 1,0; todos os desvios são reparos a mais (91 \emph{InternRepair} e 44 \emph{ImmediateRepair}). Como o alinhamento só diz que o caso desvia, as regras de negócio abaixo dizem onde e quanto custa. A regra R4 usa um prazo de 48 h que a empresa não tem por escrito; ela é uma proposta e assim deve ser lida.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXrrl@{}}
+\toprule
+& Regra & Aplicáveis & Violações & Valor exposto\\\midrule
+R1 & Chamado com decisão ``interno'' na vistoria é resolvido sem terceiro & 868 & 73 (8,4\%) & 73 acionamentos de terceiro; 210 h de reparo perdidas\\
+R2 & Chamado resolvido com um único reparo & 927 & 127 (13,7\%) & 135 reparos sem efeito; 388 h de técnico\\
+R3 & Reparo interno dentro do tempo estimado na vistoria & 868 & 335 (38,6\%) & 278 h acima do estimado (mediana +24 min)\\
+R4 & Vistoria em até 48 h após o aviso ao cliente (proposta) & 927 & 467 (50,4\%) & 1.790 chamado-dias além do prazo\\
+R5 & Cliente avisado até o encerramento do ticket (controle) & 927 & 0 (0\%) & nenhum\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Leitura.} A vistoria acerta a \emph{rota inicial} em 100\% dos casos (todo chamado marcado como externo vai ao terceiro e todo interno começa dentro de casa), mas a decisão não se sustenta em 8,4\% dos internos (R1). O reparo imediato é o ponto fraco: 15,9\% precisam de outro reparo e 11,2\% acabam no terceiro, contra 13,6\% e 6,2\% do reparo interno. Por código de defeito, o código 3 tem a pior taxa (19,1\%) e o código 4, sempre externo, nunca falha. R5 é um controle que funciona e deve ser dito como tal: os 927 clientes foram avisados. R3 mostra que a estimativa é otimista em quatro de cada dez reparos, o que tira a confiabilidade do agendamento. Nenhuma violação é atribuída a pessoas: o achado é da regra e da etapa.
+
+\section{Desempenho (RA4)}
+\textbf{Lead time, trabalho e espera (P1).} O chamado leva \num{74,5 h de mediana e 250 h no p90} (3,1 e 10,4 dias); a média, 106 h, não descreve nenhum caso típico. O trabalho de pessoas soma 4,5 h de mediana: a \textbf{eficiência de fluxo é de 6,9\%}. Somando o tempo de todos os chamados, 72,5\% é espera pela vistoria, 15,1\% espera entre vistoria e reparo, 5,9\% encerramento automático e só 3,9\% é reparo.
+
+\textbf{Fila ou complexidade (P2).} O trabalho de técnico por chamado é parecido entre os tipos (mediana de 3,8 h no B, 5,0 h no E e 3,0 h no P), mas o prazo não: 11 h no B, 149 h no E e 68 h no P (Figura~\ref{fig:tempo}). A diferença está quase toda na espera pela vistoria (mediana 0 h, 85 h e 53 h). Cada tipo tem um grupo fixo de técnicos que faz vistoria e reparo, e a conta de capacidade explica a fila: o tipo E recebeu 53,5 chamados por dia para 4 técnicos que atendem cerca de 19,7 por dia (carga de 272\%), enquanto o tipo B recebeu 17,1 para uma capacidade de 32,7 (52\%). A Figura~\ref{fig:fila} mostra a consequência: a espera do tipo E sobe de 7 h para quem entrou no 1.º dia para mais de 100 h a partir do 3.º, o estoque de chamados abertos chega a 482 no fim das entradas e o grupo E só zera a fila no 19.º dia, doze dias depois do grupo B. Dos 100 chamados mais longos, 94 são do tipo E. A Lei de Little confere: 2,02 chamados por hora $\times$ 105,9 h de permanência média $=$ 213,7 chamados em andamento, contra 212,9 medidos no log.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.86\linewidth]{figuras/fig_composicao_tempo_tipo.png}
+\caption{Composição do tempo médio por tipo. A barra laranja é espera pela vistoria; o reparo (azul) é uma fração pequena em todos os tipos.}\label{fig:tempo}
+\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.92\linewidth]{figuras/fig_fila_e_estoque.png}
+\caption{À esquerda, espera mediana pela vistoria segundo o dia de entrada. À direita, chamados em andamento ao longo do tempo: E e P acumulam enquanto entram chamados; B nunca passa de 15.}\label{fig:fila}
+\end{figure}
+
+\textbf{Retrabalho e custo (P4).} Os 127 chamados com mais de um reparo consumiram 388 h de técnico em reparos sem efeito, 13,9\% de todas as horas de reparo. Curiosamente, eles não demoram mais (mediana de 73,6 h contra 74,9 h): como a fila domina o prazo, o retrabalho aparece como custo de capacidade, não como atraso do próprio chamado. Liberar metade dessas horas equivale a dois dias inteiros do grupo E. A base não tem custo em reais; o valor exposto é dado em horas e pode ser convertido com o custo-hora da empresa.
+
+\textbf{Pessoas.} O Sistema responde por 48,5\% dos eventos. Por grupo, a ocupação observada é de 100\% no E e 53\% no B; no P passa de 100\% porque um executor registra atividades sobrepostas, um problema de registro. No tipo E, quando o reparo é feito por outro técnico que não o da vistoria (71\% dos casos), a espera entre vistoria e reparo é de 24 h na mediana, contra 13 h quando é o mesmo técnico.
+
+\textbf{Simulação (P5).} Uma fila com atendimento por ordem de chegada, alimentada com os horários reais de aviso de vistoria e as horas reais de trabalho de cada chamado, reproduz o log: para o tipo E, 144 h simuladas contra 141 h reais do aviso ao fim do reparo; para o B, 3,3 h contra 3,2 h. Na cauda o modelo é mais otimista (p90 de 260 h contra 312 h reais do E), então os ganhos no p90 devem ser lidos como teto. Com um técnico a mais no E (vindo do B), a mediana do E cai para 100 h (31\% menos) e o B vai de 3,3 h para 3,9 h. Com dois, o E cai para 70 h (52\% menos, p90 de 260 h para 125 h) e o B sobe para 15 h, ainda o mais rápido da casa (Figura~\ref{fig:sim}). Em lead time completo, o E passaria de 149 h para cerca de 78 h.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.72\linewidth]{figuras/fig_simulacao_capacidade.png}
+\caption{Tipo E: o tempo real e três cenários simulados. O modelo com 4 técnicos reproduz o real, o que dá base aos cenários com 5 e 6.}\label{fig:sim}
+\end{figure}
+
+\section{Recomendações e análise crítica (RA5)}
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.35cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.25cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{0.95cm}>{\raggedright\arraybackslash}p{2.1cm}@{}}
+\toprule
+Achado (com número) & Ação & Tipo & Impacto estimado & Esforço & Dono e prazo\\\midrule
+E com carga de 272\%; 72,5\% do tempo é espera pela vistoria & Treinar 2 técnicos do grupo B para vistoria e reparo de E e alocá-los na fila E quando ela passar de 48 h & Capacidade & Mediana E até o fim do reparo de 144 h para 70 h; B de 3 h para 15 h & Médio & Gerente de Assistência Técnica, 60 dias\\
+Estoque chegou a 482 chamados; 50,4\% passam de 48 h sem que ninguém veja & Painel diário de chamados abertos por tipo, com alerta de 48 h e prazo informado ao cliente conforme a fila & Gestão & Detectar o pico no 2.º dia, e não no 7.º & Baixo & Coordenador de Atendimento com TI, 30 dias\\
+127 chamados com mais de um reparo; 388 h; imediato escala para terceiro em 11,2\% & Checklist de vistoria para reparo imediato e código 3; revisão mensal das escaladas & Qualidade & Cortar à metade libera 194 h, dois dias do grupo E & Baixo & Coordenador de Vistorias, 45 dias\\
+Reparo externo com duração zero; estimativa estourada em 38,6\% & Registrar início e fim do serviço do terceiro; recalibrar a estimativa por código de defeito & Dado & Medir prazo do terceiro; agenda confiável & Baixo & TI de chamados e Gestor de Contratos, 30 dias\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Os donos estão nomeados por cargo porque a base é anonimizada; em projeto real, cada linha recebe o nome da pessoa.
+
+\textbf{O que o dado não prova.} (1) \emph{Representatividade}: com 53,5 chamados por dia e capacidade de 19,7, a fila do tipo E cresceria sem limite; se a empresa sobrevive, ou estes sete dias são um pico, ou o log é um recorte. O diagnóstico vale para o pico, e a primeira pergunta à operação é qual dos dois. (2) \emph{Calendário}: os técnicos registram trabalho contínuo, inclusive de madrugada, e o log não tem turnos; a capacidade em horas está superestimada, o que torna a fila real ainda mais provável, mas muda os números absolutos da simulação. (3) \emph{Habilidade}: a simulação supõe que um técnico de B faz um reparo de E no mesmo tempo que um técnico de E; isso não está no dado e é exatamente o que o treinamento precisa garantir. (4) \emph{Retrabalho}: \texttt{RepairOK} é verdadeiro em todos os registros e não há teste de reparo no log; ler o segundo reparo como falha é uma inferência, que a operação precisa confirmar (pode haver segundo reparo planejado). (5) \emph{Causa}: a associação entre tipo e prazo é explicada pela capacidade, e a simulação reproduz o real, mas isso é evidência de mecanismo, não prova; a diferença entre mesmo técnico e outro técnico no tipo E também é só associação. (6) \emph{Custo e terceiro}: sem custo em reais e sem duração do reparo externo, o valor exposto fica em horas e o desempenho dos terceiros não pode ser avaliado. Para fechar a conclusão seria preciso medir: a demanda de pelo menos três meses, a escala real de cada técnico, o resultado do teste após cada reparo e o tempo do terceiro.
+
+\textbf{Conclusão.} A pergunta inicial da diretoria, meta por técnico, atacaria os 3,9\% do tempo que são reparo. Os 72,5\% que são espera pela vistoria dependem de como a capacidade é distribuída entre os tipos, que é decisão de gestão e não de esforço individual.
+
+\vspace{0.3em}
+{\small\textbf{Referências.}
+\textsc{van der Aalst}, W. M. P. \emph{Process Mining: Data Science in Action}. 2.\,ed. Springer, 2016.
+\textsc{IEEE Task Force on Process Mining}. \emph{Process Mining Manifesto}. 2011.
+\textsc{Carmona}, J. et al. \emph{Conformance Checking: Relating Processes and Models}. Springer, 2018.
+\textsc{Garcia}, C. S. et al. Process mining techniques and applications: a systematic mapping study. \emph{Expert Systems with Applications}, 133, 260-295, 2019.
+\textsc{Little}, J. D. C. A proof for the queuing formula $L = \lambda W$. \emph{Operations Research}, 9(3), 383-387, 1961.
+\textsc{Berti}, A.; \textsc{van Zelst}, S.; \textsc{van der Aalst}, W. Process Mining for Python (PM4Py): bridging the gap between process and data science. \emph{ICPM Demo Track}, 2019.\par}
+
+\end{document}

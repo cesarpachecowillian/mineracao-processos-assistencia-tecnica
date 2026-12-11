@@ -1,0 +1,9 @@
+﻿#;Teste;Achado (com número);Grave?;O que fazer
+1;Casos sem início esperado (FirstContact);0 casos (0%);Não;Nenhuma ação
+2;Casos sem fim esperado (TicketReady ou local errado);"0 casos; 73 terminam em InformClientWrongPlace (fim legítimo)";Não;Separar os 73 do cálculo de prazo de reparo
+3;Eventos empatados no tempo;"1000 casos com empate; pares mais comuns: FirstContact e MakeTicket (927), SendTicketToFinAdmin e TicketReady (470), ReadyInformClient e TicketReady (457)";Baixa;"Ordenar por início e fim; empates são registros automáticos, não mudam o tempo"
+4;Granularidade do horário;"Minuto (segundos sempre 00); início e fim por evento";Baixa;"Suficiente para medir horas; não serve para etapas de segundos"
+5;Retrabalho;"38 casos repetem a mesma atividade; 127 (13,7%) têm mais de um reparo";Média;Medir as duas definições e declarar qual se usa
+6;Cobertura no tempo;"Datas em 1969/1970 (época Unix): base deslocada ou simulada; entradas só em 8 dias";Alta;"Sem análise de calendário; resultado vale para um pico de 8 dias"
+7;Nomes sujos ou duplicados;13 atividades e 16 executores, sem duplicatas de grafia;Não;Nenhuma ação
+8;Identificação de pessoas (LGPD);Primeiro nome de 15 executores;Média;Pseudonimizados por papel (Técnico E1, Atendente 1)

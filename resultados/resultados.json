@@ -1,0 +1,796 @@
+{
+ "bruto": {
+  "linhas": 9551,
+  "colunas": 12,
+  "casos": 1000,
+  "atividades": 13,
+  "recursos": 16
+ },
+ "pseudonimos": 16,
+ "qualidade": {
+  "t1": 0,
+  "t2": 0,
+  "local_errado": 73,
+  "casos_empate": 1000,
+  "seg_zero": true,
+  "rep_mesma_ativ": 38,
+  "mais_um_reparo": 127,
+  "dias_entrada": 8,
+  "data_min": "1969-12-31 21:13:00",
+  "data_max": "1970-01-20 00:34:00",
+  "zero_dur": {
+   "FirstContact": 1000,
+   "InformClientSurvey": 927,
+   "RepairReady": 927,
+   "SendTicketToFinAdmin": 927,
+   "ReadyInformClient": 927,
+   "TicketReady": 927,
+   "ExternRepair": 132,
+   "InformClientWrongPlace": 73
+  },
+  "arrange_max_h": 36.5,
+  "arrange_med_min": 4.0,
+  "eventos_sistema_pct": 48.5
+ },
+ "variantes": {
+  "total": 20,
+  "p50": 3,
+  "p80": 5,
+  "p95": 12,
+  "top1_pct": 21.8,
+  "unico_reparo_pct": 86.3
+ },
+ "variantes_fases": {
+  "Contato > Abertura e agendamento > Vistoria > Reparo interno > Encerramento": 795,
+  "Contato > Abertura e agendamento > Vistoria > Reparo interno > Reparo externo > Encerramento": 73,
+  "Contato > Local errado": 73,
+  "Contato > Abertura e agendamento > Vistoria > Reparo externo > Encerramento": 59
+ },
+ "arcos_operacao": {
+  "ArrangeSurvey > InformClientSurvey": {
+   "n": 927,
+   "espera_med_h": 0.0
+  },
+  "ExternRepair > RepairReady": {
+   "n": 132,
+   "espera_med_h": 4.4
+  },
+  "FirstContact > InformClientWrongPlace": {
+   "n": 73,
+   "espera_med_h": 0.0
+  },
+  "FirstContact > MakeTicket": {
+   "n": 927,
+   "espera_med_h": 0.0
+  },
+  "ImmediateRepair > ExternRepair": {
+   "n": 38,
+   "espera_med_h": 0.0
+  },
+  "ImmediateRepair > InternRepair": {
+   "n": 23,
+   "espera_med_h": 0.5
+  },
+  "ImmediateRepair > RepairReady": {
+   "n": 322,
+   "espera_med_h": 0.0
+  },
+  "InformClientSurvey > Survey": {
+   "n": 927,
+   "espera_med_h": 48.8
+  },
+  "InternRepair > ExternRepair": {
+   "n": 35,
+   "espera_med_h": 0.0
+  },
+  "InternRepair > InternRepair": {
+   "n": 39,
+   "espera_med_h": 7.0
+  },
+  "InternRepair > RepairReady": {
+   "n": 473,
+   "espera_med_h": 0.0
+  },
+  "MakeTicket > ArrangeSurvey": {
+   "n": 927,
+   "espera_med_h": 0.0
+  },
+  "ReadyInformClient > SendTicketToFinAdmin": {
+   "n": 470,
+   "espera_med_h": 2.7
+  },
+  "ReadyInformClient > TicketReady": {
+   "n": 457,
+   "espera_med_h": 0.0
+  },
+  "RepairReady > ReadyInformClient": {
+   "n": 470,
+   "espera_med_h": 2.4
+  },
+  "RepairReady > SendTicketToFinAdmin": {
+   "n": 457,
+   "espera_med_h": 2.4
+  },
+  "SendTicketToFinAdmin > ReadyInformClient": {
+   "n": 457,
+   "espera_med_h": 2.5
+  },
+  "SendTicketToFinAdmin > TicketReady": {
+   "n": 470,
+   "espera_med_h": 0.0
+  },
+  "Survey > ExternRepair": {
+   "n": 59,
+   "espera_med_h": 0.0
+  },
+  "Survey > ImmediateRepair": {
+   "n": 383,
+   "espera_med_h": 0.0
+  },
+  "Survey > InternRepair": {
+   "n": 485,
+   "espera_med_h": 9.2
+  }
+ },
+ "mapa_fases": {
+  "Abertura e agendamento > Vistoria": {
+   "n": 927,
+   "espera_med_h": 48.8
+  },
+  "Contato > Abertura e agendamento": {
+   "n": 927,
+   "espera_med_h": 0.0
+  },
+  "Contato > Local errado": {
+   "n": 73,
+   "espera_med_h": 0.0
+  },
+  "Reparo externo > Encerramento": {
+   "n": 132,
+   "espera_med_h": 4.4
+  },
+  "Reparo interno > Encerramento": {
+   "n": 795,
+   "espera_med_h": 0.0
+  },
+  "Reparo interno > Reparo externo": {
+   "n": 73,
+   "espera_med_h": 0.0
+  },
+  "Vistoria > Reparo externo": {
+   "n": 59,
+   "espera_med_h": 0.0
+  },
+  "Vistoria > Reparo interno": {
+   "n": 868,
+   "espera_med_h": 0.0
+  }
+ },
+ "alinhamento": {
+  "casos": 1000,
+  "conformes": 873,
+  "conformes_pct": 87.3,
+  "fitness": 0.988,
+  "precisao": 1.0,
+  "desvios": {
+   "log sem modelo: InternRepair": 92,
+   "log sem modelo: ImmediateRepair": 43
+  }
+ },
+ "regras": [
+  {
+   "id": "R1",
+   "regra": "Decisão interna da vistoria resolvida sem terceiro",
+   "aplicaveis": 868,
+   "violacoes": 73,
+   "exposto": "73 acionamentos de terceiro não previstos",
+   "horas_perdidas": 210.4,
+   "pct": 8.4
+  },
+  {
+   "id": "R2",
+   "regra": "Chamado resolvido com um único reparo",
+   "aplicaveis": 927,
+   "violacoes": 127,
+   "exposto": "135 reparos sem efeito, 388 h de técnico",
+   "horas_perdidas": 388.2,
+   "pct": 13.7
+  },
+  {
+   "id": "R3",
+   "regra": "Reparo interno dentro do tempo estimado na vistoria",
+   "aplicaveis": 868,
+   "violacoes": 335,
+   "exposto": "278 h acima do estimado",
+   "horas_perdidas": 277.8,
+   "pct": 38.6
+  },
+  {
+   "id": "R4",
+   "regra": "Vistoria em até 48 h após o aviso ao cliente",
+   "aplicaveis": 927,
+   "violacoes": 467,
+   "exposto": "1790 chamado-dias além do prazo",
+   "horas_perdidas": 42965.8,
+   "pct": 50.4
+  },
+  {
+   "id": "R5",
+   "regra": "Cliente avisado até o encerramento do ticket",
+   "aplicaveis": 927,
+   "violacoes": 0,
+   "exposto": "nenhum",
+   "horas_perdidas": 0.0,
+   "pct": 0.0
+  }
+ ],
+ "r2_por_codigo": [
+  {
+   "codigo": 1.0,
+   "n": 550,
+   "pct": 13.5
+  },
+  {
+   "codigo": 2.0,
+   "n": 224,
+   "pct": 15.6
+  },
+  {
+   "codigo": 3.0,
+   "n": 94,
+   "pct": 19.1
+  },
+  {
+   "codigo": 4.0,
+   "n": 59,
+   "pct": 0.0
+  }
+ ],
+ "r2_por_primeiro": [
+  {
+   "primeiro_reparo": "ExternRepair",
+   "n": 59,
+   "pct": 0.0,
+   "r1": 0.0
+  },
+  {
+   "primeiro_reparo": "ImmediateRepair",
+   "n": 383,
+   "pct": 15.9,
+   "r1": 11.2
+  },
+  {
+   "primeiro_reparo": "InternRepair",
+   "n": 485,
+   "pct": 13.6,
+   "r1": 6.2
+  }
+ ],
+ "r2_por_tipo": [
+  {
+   "tipo": "B",
+   "n": 118,
+   "pct": 11.9
+  },
+  {
+   "tipo": "E",
+   "n": 370,
+   "pct": 13.0
+  },
+  {
+   "tipo": "P",
+   "n": 439,
+   "pct": 14.8
+  }
+ ],
+ "r2_lead": {
+  "um": {
+   "n": 800,
+   "mediana": 74.9,
+   "p90": 247.3,
+   "media": 106.1
+  },
+  "mais": {
+   "n": 127,
+   "mediana": 73.6,
+   "p90": 260.1,
+   "media": 104.5
+  }
+ },
+ "r3_excesso_min": {
+  "n": 335,
+  "mediana": 24.0,
+  "p90": 186.0,
+  "media": 49.7
+ },
+ "r3_por_rep": {
+  "ImmediateRepair": 36.0,
+  "InternRepair": 40.6
+ },
+ "r4_por_tipo": {
+  "B": 0.0,
+  "E": 64.1,
+  "P": 52.4
+ },
+ "externo_duracao_zero": 132,
+ "lead": {
+  "n": 927,
+  "mediana": 74.5,
+  "p90": 250.0,
+  "media": 105.9
+ },
+ "lead_dias": {
+  "mediana": 3.1,
+  "p90": 10.4,
+  "media": 4.4
+ },
+ "trabalho": {
+  "n": 927,
+  "mediana": 4.5,
+  "p90": 11.3,
+  "media": 5.8
+ },
+ "espera": {
+  "n": 927,
+  "mediana": 67.2,
+  "p90": 244.4,
+  "media": 100.1
+ },
+ "eficiencia_mediana_pct": 6.9,
+ "eficiencia_agregada_pct": 5.4,
+ "etapas": {
+  "Abertura e agendamento": {
+   "n": 927,
+   "mediana": 0.1,
+   "p90": 6.9,
+   "media": 2.1,
+   "pct_tempo_total": 2.0
+  },
+  "Espera pela vistoria": {
+   "n": 927,
+   "mediana": 48.8,
+   "p90": 197.1,
+   "media": 76.8,
+   "pct_tempo_total": 72.5
+  },
+  "Vistoria": {
+   "n": 927,
+   "mediana": 0.7,
+   "p90": 0.9,
+   "media": 0.7,
+   "pct_tempo_total": 0.6
+  },
+  "Espera pelo reparo": {
+   "n": 927,
+   "mediana": 0.0,
+   "p90": 57.1,
+   "media": 16.0,
+   "pct_tempo_total": 15.1
+  },
+  "Reparo(s)": {
+   "n": 927,
+   "mediana": 3.2,
+   "p90": 4.4,
+   "media": 4.1,
+   "pct_tempo_total": 3.9
+  },
+  "Encerramento": {
+   "n": 927,
+   "mediana": 6.2,
+   "p90": 8.4,
+   "media": 6.2,
+   "pct_tempo_total": 5.9
+  }
+ },
+ "lead_tipo": {
+  "B": {
+   "n": 118,
+   "mediana": 11.2,
+   "p90": 19.8,
+   "media": 12.4
+  },
+  "E": {
+   "n": 370,
+   "mediana": 149.4,
+   "p90": 319.7,
+   "media": 159.1
+  },
+  "P": {
+   "n": 439,
+   "mediana": 67.8,
+   "p90": 189.2,
+   "media": 86.1
+  }
+ },
+ "etapas_tipo": {
+  "B": {
+   "Abertura e agendamento": {
+    "n": 118,
+    "mediana": 0.1,
+    "p90": 6.3,
+    "media": 2.1
+   },
+   "Espera pela vistoria": {
+    "n": 118,
+    "mediana": 0.0,
+    "p90": 0.3,
+    "media": 0.1
+   },
+   "Vistoria": {
+    "n": 118,
+    "mediana": 0.5,
+    "p90": 0.7,
+    "media": 0.5
+   },
+   "Espera pelo reparo": {
+    "n": 118,
+    "mediana": 0.0,
+    "p90": 0.0,
+    "media": 0.0
+   },
+   "Reparo(s)": {
+    "n": 118,
+    "mediana": 2.8,
+    "p90": 4.4,
+    "media": 2.5
+   },
+   "Encerramento": {
+    "n": 118,
+    "mediana": 6.4,
+    "p90": 14.2,
+    "media": 7.2
+   }
+  },
+  "E": {
+   "Abertura e agendamento": {
+    "n": 370,
+    "mediana": 0.1,
+    "p90": 7.3,
+    "media": 2.0
+   },
+   "Espera pela vistoria": {
+    "n": 370,
+    "mediana": 85.0,
+    "p90": 225.3,
+    "media": 103.7
+   },
+   "Vistoria": {
+    "n": 370,
+    "mediana": 0.6,
+    "p90": 0.9,
+    "media": 0.6
+   },
+   "Espera pelo reparo": {
+    "n": 370,
+    "mediana": 19.4,
+    "p90": 111.2,
+    "media": 40.0
+   },
+   "Reparo(s)": {
+    "n": 370,
+    "mediana": 4.0,
+    "p90": 4.4,
+    "media": 7.0
+   },
+   "Encerramento": {
+    "n": 370,
+    "mediana": 6.0,
+    "p90": 7.8,
+    "media": 5.7
+   }
+  },
+  "P": {
+   "Abertura e agendamento": {
+    "n": 439,
+    "mediana": 0.1,
+    "p90": 6.8,
+    "media": 2.1
+   },
+   "Espera pela vistoria": {
+    "n": 439,
+    "mediana": 53.3,
+    "p90": 176.1,
+    "media": 74.6
+   },
+   "Vistoria": {
+    "n": 439,
+    "mediana": 0.8,
+    "p90": 1.0,
+    "media": 0.8
+   },
+   "Espera pelo reparo": {
+    "n": 439,
+    "mediana": 0.0,
+    "p90": 0.0,
+    "media": 0.1
+   },
+   "Reparo(s)": {
+    "n": 439,
+    "mediana": 2.0,
+    "p90": 4.0,
+    "media": 2.2
+   },
+   "Encerramento": {
+    "n": 439,
+    "mediana": 6.3,
+    "p90": 9.3,
+    "media": 6.4
+   }
+  }
+ },
+ "pct_espera_vistoria_tipo": {
+  "B": 1.1,
+  "E": 65.2,
+  "P": 86.6
+ },
+ "trabalho_tipo": {
+  "B": {
+   "n": 118,
+   "mediana": 3.8,
+   "p90": 9.7,
+   "media": 5.1
+  },
+  "E": {
+   "n": 370,
+   "mediana": 5.0,
+   "p90": 12.9,
+   "media": 6.9
+  },
+  "P": {
+   "n": 439,
+   "mediana": 3.0,
+   "p90": 10.3,
+   "media": 5.0
+  }
+ },
+ "capacidade": {
+  "B": {
+   "pessoas": 4,
+   "chamados": 118,
+   "chegada_dia": 17.1,
+   "horas_por_chamado": 2.94,
+   "demanda_h_dia": 50.2,
+   "capacidade_h_dia": 96,
+   "carga_pct": 52,
+   "capacidade_chamados_dia": 32.7,
+   "ocupacao_observada_pct": 53,
+   "ultimo_reparo": "1970-01-07 23:13:00"
+  },
+  "E": {
+   "pessoas": 4,
+   "chamados": 370,
+   "chegada_dia": 53.5,
+   "horas_por_chamado": 4.87,
+   "demanda_h_dia": 260.9,
+   "capacidade_h_dia": 96,
+   "carga_pct": 272,
+   "capacidade_chamados_dia": 19.7,
+   "ocupacao_observada_pct": 100,
+   "ultimo_reparo": "1970-01-19 18:14:00"
+  },
+  "P": {
+   "pessoas": 3,
+   "chamados": 439,
+   "chegada_dia": 63.5,
+   "horas_por_chamado": 2.88,
+   "demanda_h_dia": 183.0,
+   "capacidade_h_dia": 72,
+   "carga_pct": 254,
+   "capacidade_chamados_dia": 25.0,
+   "ocupacao_observada_pct": 133,
+   "ultimo_reparo": "1970-01-14 05:17:00"
+  }
+ },
+ "janela_entrada_dias": 6.9,
+ "fila_por_dia": {
+  "B": {
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.0,
+   "6": 0.0,
+   "7": 0.0
+  },
+  "E": {
+   "1": 7.5,
+   "2": 56.6,
+   "3": 125.6,
+   "4": 102.6,
+   "5": 147.5,
+   "6": 117.2,
+   "7": 101.6
+  },
+  "P": {
+   "1": 4.0,
+   "2": 29.9,
+   "3": 86.3,
+   "4": 54.2,
+   "5": 82.3,
+   "6": 89.7,
+   "7": 70.9
+  }
+ },
+ "little": {
+  "wip_medio": 212.9,
+  "chegadas_h": 2.018,
+  "lead_medio_h": 105.9,
+  "little": 213.7,
+  "wip_max": 482,
+  "wip_max_tipo": {
+   "B": 15,
+   "E": 244,
+   "P": 228
+  }
+ },
+ "retrabalho_horas": {
+  "reparos_sem_efeito": 135,
+  "horas": 388.2,
+  "por_atividade": {
+   "ImmediateRepair": {
+    "count": 61,
+    "sum": 120.0
+   },
+   "InternRepair": {
+    "count": 74,
+    "sum": 268.2
+   }
+  },
+  "pct_horas_reparo": 13.9
+ },
+ "bastao": {
+  "B|outro": {
+   "n": 33.0,
+   "espera_reparo_med": 0.0,
+   "espera_reparo_p90": 0.45,
+   "r2": 0.18
+  },
+  "B|mesmo": {
+   "n": 64.0,
+   "espera_reparo_med": 0.0,
+   "espera_reparo_p90": 0.0,
+   "r2": 0.12
+  },
+  "E|outro": {
+   "n": 264.0,
+   "espera_reparo_med": 24.31,
+   "espera_reparo_p90": 116.87,
+   "r2": 0.11
+  },
+  "E|mesmo": {
+   "n": 106.0,
+   "espera_reparo_med": 12.57,
+   "espera_reparo_p90": 82.59,
+   "r2": 0.19
+  },
+  "P|outro": {
+   "n": 18.0,
+   "espera_reparo_med": 0.88,
+   "espera_reparo_p90": 3.0,
+   "r2": 0.11
+  },
+  "P|mesmo": {
+   "n": 383.0,
+   "espera_reparo_med": 0.0,
+   "espera_reparo_p90": 0.0,
+   "r2": 0.16
+  }
+ },
+ "bastao_geral_mesmo_pct": 63.7,
+ "sim_validacao": {
+  "B": {
+   "simulado": {
+    "n": 118,
+    "mediana": 3.3,
+    "p90": 5.3,
+    "media": 3.1
+   },
+   "real": {
+    "n": 118,
+    "mediana": 3.2,
+    "p90": 5.4,
+    "media": 3.1
+   }
+  },
+  "E": {
+   "simulado": {
+    "n": 370,
+    "mediana": 144.1,
+    "p90": 260.1,
+    "media": 144.5
+   },
+   "real": {
+    "n": 370,
+    "mediana": 141.4,
+    "p90": 311.7,
+    "media": 151.4
+   }
+  }
+ },
+ "cenarios": {
+  "1": {
+   "E": {
+    "n": 370,
+    "mediana": 99.5,
+    "p90": 178.8,
+    "media": 99.6
+   },
+   "B": {
+    "n": 118,
+    "mediana": 3.9,
+    "p90": 6.8,
+    "media": 3.9
+   },
+   "E_base": {
+    "n": 370,
+    "mediana": 144.1,
+    "p90": 260.1,
+    "media": 144.5
+   },
+   "B_base": {
+    "n": 118,
+    "mediana": 3.3,
+    "p90": 5.3,
+    "media": 3.1
+   },
+   "E_reducao_mediana_pct": 31,
+   "E_reducao_p90_pct": 31,
+   "lead_E_estimado": {
+    "n": 370,
+    "mediana": 107.2,
+    "p90": 186.9,
+    "media": 107.3
+   },
+   "lead_B_estimado": {
+    "n": 118,
+    "mediana": 12.6,
+    "p90": 20.6,
+    "media": 13.2
+   }
+  },
+  "2": {
+   "E": {
+    "n": 370,
+    "mediana": 69.7,
+    "p90": 124.6,
+    "media": 69.8
+   },
+   "B": {
+    "n": 118,
+    "mediana": 15.2,
+    "p90": 27.0,
+    "media": 14.5
+   },
+   "E_base": {
+    "n": 370,
+    "mediana": 144.1,
+    "p90": 260.1,
+    "media": 144.5
+   },
+   "B_base": {
+    "n": 118,
+    "mediana": 3.3,
+    "p90": 5.3,
+    "media": 3.1
+   },
+   "E_reducao_mediana_pct": 52,
+   "E_reducao_p90_pct": 52,
+   "lead_E_estimado": {
+    "n": 370,
+    "mediana": 77.9,
+    "p90": 132.3,
+    "media": 77.5
+   },
+   "lead_B_estimado": {
+    "n": 118,
+    "mediana": 24.5,
+    "p90": 36.0,
+    "media": 23.8
+   }
+  }
+ },
+ "top100_tipo": {
+  "E": 94,
+  "P": 6
+ }
+}
